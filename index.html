@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFinanceira Solutions | Módulo de Auditoria e Risco</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #060913;
+            color: #ffffff;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .calc-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 480px 1fr;
+            gap: 40px;
+            background: #0b111e;
+            border: 1px solid #1e293b;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width: 992px) {
+            .calc-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Gold Brand Header */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo-farol {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #060913;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .main-title {
+            font-size: 22px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title span {
+            color: #d4af37;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group.full-width {
+            grid-column: span 2;
+        }
+
+        .input-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-field {
+            width: 100%;
+            border: 1px solid #1e293b;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #ffffff;
+            outline: none;
+            background-color: #101726;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #d4af37;
+            background-color: #131c2e;
+        }
+
+        .btn-process {
+            width: 100%;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            color: #060913;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: opacity 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-process:hover {
+            opacity: 0.95;
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Right Panel - Real-Time Scanner & Analysis */
+        .right-panel {
+            background: #101726;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 480px;
+        }
+
+        /* Dynamic Scan Laser effect */
+        .scanner-laser {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            box-shadow: 0 0 12px #d4af37;
+            display: none;
+        }
+
+        .terminal-box {
+            flex-grow: 1;
+            background: #060913;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #94a3b8;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .log-row {
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .log-row.math {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .log-row.success {
+            color: #10b981;
+        }
+
+        /* Metrics Grid Result */
+        .results-box {
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            display: none;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: #060913;
+            border: 1px solid #1e293b;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-card label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .metric-card span {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .opinion-badge {
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .opinion-badge.proceed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid #10b981;
+        }
+
+        .opinion-badge.block {
+            background: rgba(244, 63, 94, 0.1);
+            color: #f43f5e;
+            border: 1px solid #f43f5e;
+        }
+
+        .opinion-badge.hold {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calc-container">
+        <!-- Painel de Operações / Entradas -->
+        <div class="left-panel">
+            <div class="brand-header">
+                <div class="brand-logo-farol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L9 7h6z"/>
+                        <path d="M9 7l-1 12h8l-1-12z"/>
+                        <path d="M4 19h16"/>
+                        <path d="M12 9v4"/>
+                        <path d="M10 11h4"/>
+                    </svg>
+                </div>
+                <h2 class="main-title">AFinanceira<span> Solutions</span></h2>
+            </div>
+
+            <div>
+                <div class="section-label">Parâmetros de Auditoria</div>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label for="deposito">Depósito Total (R$)</label>
+                        <input type="number" id="deposito" class="input-field" value="46.20" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="turnover">Valor Apostado (R$)</label>
+                        <input type="number" id="turnover" class="input-field" value="50.14" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="ggr">GGR (Lucro Player R$)</label>
+                        <input type="number" id="ggr" class="input-field" value="-87.06" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="qtdApostas">Qtd de Apostas</label>
+                        <input type="number" id="qtdApostas" class="input-field" value="1.921" step="0.001">
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="limiteGGR">Limite Alerta GGR Exorbitante (R$)</label>
+                        <input type="number" id="limiteGGR" class="input-field" value="2100">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-process" onclick="executarVarreduraCompleta()">Processar Varredura</button>
+        </div>
+
+        <!-- Painel de Resolução e Visualização em Tempo Real -->
+        <div class="right-panel">
+            <div id="laserLine" class="scanner-laser"></div>
+            <div class="section-label" style="margin-bottom: 12px;">Visão Operacional e Construção de Dados</div>
+            
+            <div id="terminal" class="terminal-box">
+                <span class="log-row">> Sistema pronto. Insira os dados e pressione "Processar Varredura" para iniciar a construção dos dados.</span>
+            </div>
+
+            <!-- Bloco de Resultados Consolidados -->
+            <div id="resultsBlock" class="results-box">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <label>Rollover</label>
+                        <span id="resRollover">0.00x</span>
+                    </div>
+                    <div class="metric-card">
+                        <label>Ticket Médio</label>
+                        <span id="resTicket">R$ 0,00</span>
+                    </div>
+                    <div class="metric-card">
+                        <label>GGR Analisado</label>
+                        <span id="resGGR">R$ 0,00</span>
+                    </div>
+                </div>
+                <div id="opinionBadge" class="opinion-badge">
+                    OPINIÃO DIRETA
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function executarVarreduraCompleta() {
+            const terminal = document.getElementById('terminal');
+            const laserLine = document.getElementById('laserLine');
+            const resultsBlock = document.getElementById('resultsBlock');
+            const opinionBadge = document.getElementById('opinionBadge');
+
+            // Captura das variáveis de entrada
+            const dep = parseFloat(document.getElementById('deposito').value) || 0;
+            const turn = parseFloat(document.getElementById('turnover').value) || 0;
+            const ggr = parseFloat(document.getElementById('ggr').value) || 0;
+            const qtd = parseFloat(document.getElementById('qtdApostas').value) || 1;
+            const lim = parseFloat(document.getElementById('limiteGGR').value) || 0;
+
+            // Cálculos diretos da regra de negócio
+            const rollover = dep > 0 ? (turn / dep) : 0;
+            const ticketMedio = qtd > 0 ? (turn / qtd) : 0;
+
+            // Inicializa animação visual do scanner
+            terminal.innerHTML = '';
+            resultsBlock.style.display = 'none';
+            laserLine.style.display = 'block';
+            
+            // Efeito visual simulando rastreamento de dados
+            laserLine.animate([
+                { top: '0%' },
+                { top: '100%' },
+                { top: '0%' }
+            ], { duration: 1500, iterations: 2 });
+
+            // Linhas de log simulando a construção de cálculos em tempo real
+            const passosCalculo = [
+                { text: "> [SISTEMA] Inicializando Protocolo de Auditoria...", delay: 0 },
+                { text: `> [DADO] Depósito capturado: R$ ${dep.toFixed(2)} | Volume Total: R$ ${turn.toFixed(2)}`, delay: 400 },
+                { text: `> [CÁLCULO] Estruturando equação de Giro (Rollover): Valor Apostado / Depósito`, delay: 800 },
+                { text: `> [CONSTRUÇÃO] Equação aplicada: ${turn.toFixed(2)} / ${dep.toFixed(2)}`, delay: 1200, math: true },
+                { text: `> [RESULTADO INTERNO] Rollover fixado em ${rollover.toFixed(2)}x`, delay: 1600 },
+                { text: `> [CÁLCULO] Estruturando equação de Ticket Médio: Volume / Qtd de Apostas`, delay: 2000 },
+                { text: `> [CONSTRUÇÃO] Equação aplicada: ${turn.toFixed(2)} / ${qtd.toFixed(3)}`, delay: 2400, math: true },
+                { text: `> [RESULTADO INTERNO] Ticket Médio fixado em R$ ${ticketMedio.toFixed(2)}`, delay: 2800 },
+                { text: `> [VALIDAÇÃO] Confrontando GGR Bruto contra Limite Manual de R$ ${lim.toFixed(2)}`, delay: 3200 },
+                { text: "> [CONCLUÍDO] Análise estrutural consolidada. Gerando veredito financeiro...", delay: 3600, success: true }
+            ];
+
+            // Injeta os passos gradativamente na tela para dar a visão de construção
+            passosCalculo.forEach(passo => {
+                setTimeout(() => {
+                    const span = document.createElement('span');
+                    span.className = 'log-row';
+                    if (passo.math) span.classList.add('math');
+                    if (passo.success) span.classList.add('success');
+                    span.innerText = passo.text;
+                    terminal.appendChild(span);
+                    terminal.scrollTop = terminal.scrollHeight;
+                }, passo.delay);
+            });
+
+            // Entrega final dos cards matemáticos e parecer do especialista
+            setTimeout(() => {
+                laserLine.style.display = 'none';
+                resultsBlock.style.display = 'block';
+
+                document.getElementById('resRollover').innerText = rollover.toFixed(2) + "x";
+                document.getElementById('resTicket').innerText = "R$ " + ticketMedio.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                document.getElementById('resGGR').innerText = "R$ " + ggr.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+                // Avaliação de matriz de risco
+                if (rollover < 1.0) {
+                    opinionBadge.className = "opinion-badge block";
+                    opinionBadge.innerHTML = "OPINIÃO DIRETA: ❌ NÃO PROCEDER. Alerta de Rollover Insuficiente para liberação de capital.";
+                } else if (ticketMedio < 0.20) {
+                    opinionBadge.className = "opinion-badge block";
+                    opinionBadge.innerHTML = "OPINIÃO DIRETA: ❌ NÃO PROCEDER. Padrão Automatizado Incompatível (Robô/Bot Detectado).";
+                } else if (Math.abs(ggr) > lim && ggr < 0) {
+                    opinionBadge.className = "opinion-badge hold";
+                    opinionBadge.innerHTML = "OPINIÃO DIRETA: ⚠️ RETER PARA ANÁLISE. Volume de GGR excede teto limite estipulado.";
+                } else {
+                    opinionBadge.className = "opinion-badge proceed";
+                    opinionBadge.innerHTML = "OPINIÃO DIRETA: ✅ PROCEDER. Conta classificada como Apostador Recreativo Padrão. Liberação Segura.";
+                }
+            }, 3900);
+        }
+    </script>
+</body>
+</html>
